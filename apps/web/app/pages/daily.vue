@@ -26,6 +26,7 @@ const monthTransfers = computed(() => inPeriod(transfers.value, month.value).toS
 const tab = ref<"summary" | "details" | "income-details" | "transfer-details" | "categories">(
   "details",
 );
+const fitsPanel = computed(() => tab.value === "details" || tab.value === "income-details");
 const tabItems = [
   { label: "支出明細", value: "details" },
   { label: "収入明細", value: "income-details" },
@@ -140,7 +141,10 @@ const {
           <RecordTransactionButton :disabled="loading || Boolean(loadError)" @click="openNew" />
         </div>
         <DataLoadState :loading="loading" :error="loadError" @retry="load">
-          <UCard class="shrink-0">
+          <UCard
+            :class="fitsPanel ? 'shrink-0 sm:flex sm:min-h-0 sm:shrink sm:flex-col' : 'shrink-0'"
+            :ui="{ body: fitsPanel ? 'sm:flex sm:min-h-0 sm:flex-col' : undefined }"
+          >
             <UTabs
               v-model="tab"
               orientation="horizontal"
@@ -163,7 +167,7 @@ const {
               :categories="expenseCategories"
             />
 
-            <div v-else-if="tab === 'details'" class="min-w-0">
+            <div v-else-if="tab === 'details'" class="min-w-0 sm:flex sm:min-h-0 sm:flex-col">
               <h2 class="text-base font-semibold">支出明細</h2>
               <DailyLedgerFilters
                 v-model:keyword="keyword"
@@ -187,7 +191,10 @@ const {
               />
             </div>
 
-            <div v-else-if="tab === 'income-details'" class="min-w-0">
+            <div
+              v-else-if="tab === 'income-details'"
+              class="min-w-0 sm:flex sm:min-h-0 sm:flex-col"
+            >
               <h2 class="text-base font-semibold">収入明細</h2>
               <DailyLedgerFilters
                 v-model:keyword="incomeKeyword"
