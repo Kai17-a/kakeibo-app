@@ -34,7 +34,7 @@ function paymentName(item: T) {
 </script>
 
 <template>
-  <div class="max-h-[38rem] overflow-auto sm:flex sm:max-h-none sm:min-h-64 sm:flex-1 sm:flex-col">
+  <div class="max-h-[38rem] overflow-auto sm:flex sm:max-h-none sm:min-h-0 sm:flex-col">
     <ul class="space-y-2 sm:hidden">
       <li v-for="item in items" :key="item.id" class="rounded-md border border-default p-3">
         <div class="flex items-start justify-between gap-3 text-sm">
@@ -118,10 +118,7 @@ function paymentName(item: T) {
         </tr>
       </tbody>
     </table>
-    <p
-      v-if="!items.length"
-      class="py-12 text-center text-sm text-muted sm:flex sm:flex-1 sm:items-center sm:justify-center"
-    >
+    <p v-if="!items.length" class="py-12 text-center text-sm text-muted">
       {{ emptyText }}
     </p>
   </div>
